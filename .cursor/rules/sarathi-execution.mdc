@@ -19,9 +19,13 @@ sarathi_version: 1.0.0
 - **Synchronous fast returns:** Pass `wait_ms: 3000` to `search_capabilities` for quick checks so the result returns in a single turn without polling loops.
 - If a job takes longer, poll `get_job_status` with the returned `job_id` only according to the backoff interval returned.
 
-## 3. Human-in-the-Loop Safeguards
-- Sensitive actions (`git commit`, `git push`, `deploy`, `publish`) are protected.
-- Agents must NOT attempt to run `git commit`, `git push`, or deploy commands directly.
-- The human confirms these actions through the Sarathi Cockpit at `http://127.0.0.1:8765/`.
+## 3. Human-in-the-Loop & Safe Action Safeguards
+- Sensitive actions (`deploy`, `publish`) are protected and require explicit confirmation in the Sarathi Cockpit at `http://127.0.0.1:8765/`.
+- **Git Commit**: Propose commit messages via Sarathi capability `commit` (`~/.sarathi/commit-message-<repo>.txt`). Do not run raw `git commit` directly.
+- **Git Push (When User Asks)**: Never execute raw `git push` directly in the terminal. When the human user explicitly asks to push in the conversation, agents MUST call the Sarathi MCP capability `push` (`{"capability": "push", "user_confirmed": true}`). Sarathi will execute the pre-push safety audits (branch protection, clean working tree, force-push blocker) and push safely.
 - Use `repo_status` via Sarathi to inspect branch state and dirty files instead of running raw `git status`.
+
+## 4. Architecture Synchronization
+- `architecture.md` documents the system architecture, boundaries, components, and data flows.
+- On every commit or architectural change, `architecture.md` must be reviewed and updated to reflect any new modules, interfaces, or workflow adjustments.
 <!-- SARATHI_MANAGED_RULE_END -->
