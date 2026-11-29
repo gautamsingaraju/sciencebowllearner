@@ -24,4 +24,8 @@ sarathi_version: 1.0.0
 - Agents must NOT attempt to run `git commit`, `git push`, or deploy commands directly.
 - The human confirms these actions through the Sarathi Cockpit at `http://127.0.0.1:8765/`.
 - Use `repo_status` via Sarathi to inspect branch state and dirty files instead of running raw `git status`.
+
+## 4. Architecture Synchronization
+- `architecture.md` documents the system architecture, boundaries, components, and data flows.
+- On every commit or architectural change, `architecture.md` must be reviewed and updated to reflect any new modules, interfaces, or workflow adjustments.
 <!-- SARATHI_MANAGED_RULE_END -->

@@ -14,6 +14,22 @@
         "@opengsd/gsd-core",
         "gsd-mcp-server"
       ]
+    },
+    "opengsd-graph": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@opengsd/gsd-graph@latest",
+        "mcp"
+      ]
+    },
+    "opengsd-browser": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@opengsd/gsd-browser@latest",
+        "mcp"
+      ]
     }
   }
 }
