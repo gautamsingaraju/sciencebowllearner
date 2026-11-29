@@ -1,0 +1,16 @@
+# OS files
+.DS_Store
+
+# Build artifacts
+.build/
+.build_number
+dist/
+
+# Virtual environments & temporary files
+.kokoro-env/
+.venv/
+*.pyc
+__pycache__/
+*.wav
+data/audio_cache/
+

@@ -1,0 +1,168 @@
+{
+  "Biology": {
+    "Genetics Taxonomy": {
+      "Mendelian Genetics Epistasis": 114,
+      "Animal Phyla Phylogeny": 155,
+      "Hardy Weinberg Pop Genetics": 69
+    },
+    "General Topic": {
+      "General Biology": 733
+    },
+    "Plant Biology": {
+      "Monocot Dicot Vascular Tissue": 115,
+      "C3 C4 CAM RuBisCO": 66,
+      "Plant Hormones Photobiology": 32
+    },
+    "Physiology Immunology": {
+      "Immunology V D J Recomb": 103,
+      "Endocrine Renal Physiology": 276,
+      "Neurobiology Signaling": 106
+    },
+    "Cell Molecular": {
+      "Cell Organelles Transport": 137,
+      "Operons Chromatin Splicing": 106,
+      "Enzyme Kinetics Inhibition": 67,
+      "Cellular Respiration ATP": 50,
+      "PCR Blotting RNAi": 51
+    }
+  },
+  "Chemistry": {
+    "Thermo Equilibria": {
+      "Equilibrium Le Chatelier Buffers": 273,
+      "Stoichiometry Gases Colligatives": 298,
+      "Thermodynamics DeltaG DeltaH DeltaS": 142
+    },
+    "General Topic": {
+      "General Chemistry": 583
+    },
+    "Structure Bonding": {
+      "Periodic Trends Electron Config": 177,
+      "Hypervalent VSEPR Hybridization": 167,
+      "MO Theory Bond Order Nodes": 42,
+      "Point Group Symmetry": 58
+    },
+    "Kinetics Electrochem": {
+      "Integrated Rate Laws Arrhenius": 46,
+      "Electrochem Nernst Pourbaix": 76,
+      "Coordination Crystal Field Theory": 14
+    },
+    "Organic Spectroscopy": {
+      "SN1 SN2 E1 E2 Aromaticity": 139,
+      "Stereochemistry Conformers": 20,
+      "IR 1H NMR Mass Spec": 27,
+      "Pericyclics Baeyer Villiger Named": 13
+    }
+  },
+  "Physics": {
+    "Thermo Waves": {
+      "Waves Sound Speed Scaling": 231,
+      "TIR Malus s Law Optics": 168,
+      "Ideal Gas Work Heat Cycles": 173
+    },
+    "General Topic": {
+      "General Physics": 193
+    },
+    "Mechanics Oscillations": {
+      "Kinematics Friction Traps": 530,
+      "SHM Pendulums Damping": 81,
+      "Rotational Inertia Rolling KE": 117,
+      "Bernoulli Poiseuille Bulk Mod": 36
+    },
+    "E M Circuits": {
+      "RC LR RLC Circuits Resonance": 189,
+      "Gauss s Law Electrostatics": 59,
+      "Faraday s Law EMF Maxwell": 22
+    },
+    "Modern Quantum": {
+      "Orbital Potential Equilibria": 48,
+      "Standard Model Weak Decay": 124,
+      "Quantum Wells Blackbody": 64,
+      "Special Relativity Kinematics": 15
+    }
+  },
+  "Mathematics": {
+    "General Topic": {
+      "General Mathematics": 394
+    },
+    "Algebra Number Theory": {
+      "Polynomials Systems Logs": 315,
+      "Modular Arithmetic CRT": 130,
+      "Matrices 3D Vectors": 35,
+      "Complex Numbers Polar": 20
+    },
+    "Geometry Trig": {
+      "Triangles Circles Cyclic Quads": 361,
+      "Trigonometry Law of Cosines": 224,
+      "3D Rotations Polyhedra": 78
+    },
+    "Combinatorics Stats": {
+      "Pigeonhole Grids Stars and Bars": 69,
+      "Z Scores Poisson Chi Square": 56,
+      "Sequences Series Probability": 138
+    },
+    "Calculus ODEs": {
+      "Limits Derivatives Tangents": 118,
+      "FTC u Sub IBP Volumes": 32,
+      "Partial Derivatives 3D Curves": 13,
+      "Maclaurin Series Separable ODEs": 2
+    }
+  },
+  "Earth Space": {
+    "Atmosphere Oceans": {
+      "Lapse Rates ITCZ Coriolis": 251,
+      "Thermohaline El Ni o Tides": 131
+    },
+    "Astrophysics Cosmology": {
+      "H R Diagram Stefan Boltzmann": 147,
+      "Solar Geometry Kepler Moons": 275,
+      "Hubble s Law Redshift CMB": 83,
+      "Supernovae White Dwarfs BHs": 68,
+      "Exoplanets Pogson Magnitudes": 9
+    },
+    "General Topic": {
+      "General Earth &amp; Space": 411
+    },
+    "Mineralogy Petrology": {
+      "Metamorphic Grades Barrovian": 88,
+      "Silicates Mohs Polymorphs": 149,
+      "Bowen s Series Igneous Rocks": 90
+    },
+    "Tectonics Geomorphology": {
+      "Aeolian Karst Glacial Soils": 172,
+      "Plate Tectonics Hot Spots": 77,
+      "Seismic Waves Interior Layers": 131,
+      "Geologic Time K Ar Milankovitch": 107
+    }
+  },
+  "General Science": {
+    "General Topic": {
+      "General General Science (Legacy)": 202
+    }
+  },
+  "Energy": {
+    "General Topic": {
+      "General Energy": 307
+    },
+    "Renewables Fuels": {
+      "Biodiesel Cyanobacteria Bioenergy": 101,
+      "Syngas Water Gas Shift Claus": 218,
+      "Photovoltaics Perovskites": 81
+    },
+    "Electrochem Grid": {
+      "Grid I2R Loss Capacity Pumped Hydro": 97,
+      "Li Ion Flow Batteries Fuel Cells": 84
+    },
+    "Nuclear Fusion": {
+      "UO2 Fuel UF6 Zr Cladding": 53,
+      "Moderators Breeders Decay Heat": 38,
+      "Fusion Plasma pp Chain": 31
+    },
+    "DOE Lab Frontier": {
+      "Neutron Spallation Imaging": 29,
+      "Synchrotrons ALS APS LCLS": 156,
+      "RHIC QGP DUNE Gluons": 63,
+      "MOFs Cryo EM MALDI TOF": 64,
+      "Exascale Computing PCA ML MC": 15
+    }
+  }
+}

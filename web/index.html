@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Science Bowl Socratic Learner</title>
+  <!-- KaTeX for STEM formulas -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="app-container">
+    <!-- Sidebar: Taxonomy & Disciplines -->
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="icon">⚛️</span>
+        <div>
+          <h2>Science Bowl Learner</h2>
+          <span class="badge">12,018 Questions</span>
+        </div>
+      </div>
+
+      <!-- Local Model Selection Section -->
+      <div class="sidebar-section model-selection-section">
+        <label for="model-select">🧠 Active Local Model</label>
+        <select id="model-select"></select>
+        <div id="model-status-subtext" class="subtext">Scanning local environment...</div>
+      </div>
+
+      <div class="sidebar-section">
+        <label>Discipline</label>
+        <select id="discipline-select"></select>
+      </div>
+
+      <div class="sidebar-section">
+        <label>Topic Area</label>
+        <select id="topic-select"></select>
+      </div>
+
+      <div class="sidebar-section">
+        <label>Difficulty Tier</label>
+        <select id="tier-select">
+          <option value="">All Rounds</option>
+          <option value="Rd_1-5">Rounds 1–5 (Regional Prelims)</option>
+          <option value="Rd_6-10">Rounds 6–10 (Regional Elimination)</option>
+          <option value="Rd_11-15">Rounds 11–15 (Regional Finals / Super)</option>
+        </select>
+      </div>
+
+      <div class="sidebar-section">
+        <button id="btn-next-question" class="btn btn-primary">⚡ Draw Question</button>
+      </div>
+
+      <div class="sidebar-section tts-settings">
+        <h3>🎙️ Audio Reader</h3>
+        <div class="toggle-row">
+          <label for="auto-read-toggle">Read Questions Aloud</label>
+          <input type="checkbox" id="auto-read-toggle" checked />
+        </div>
+        <div class="speed-row">
+          <span>Speed: <strong id="speed-val">1.0x</strong></span>
+          <input type="range" id="speech-speed" min="0.8" max="1.4" step="0.1" value="1.0" />
+        </div>
+        <div id="tts-status-pill" class="pill pill-info">Speech: Browser Speech API</div>
+      </div>
+
+      <div class="skill-radar-box">
+        <h3>🎯 Jane Street Skill Map</h3>
+        <p class="subtext">0 Unaware • 1 Heard • 2 Follow • 3 Guided • 4 Independent • 5 Master</p>
+        <div id="skill-bars"></div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      <!-- Question Card Header -->
+      <section class="question-pane">
+        <div class="question-header">
+          <div class="tags">
+            <span id="q-discipline-badge" class="badge badge-discipline">Biology</span>
+            <span id="q-type-badge" class="badge">TOSS-UP</span>
+            <span id="q-format-badge" class="badge">Short Answer</span>
+            <span id="q-tier-badge" class="badge">Rd 1-5</span>
+          </div>
+          <button id="btn-speak-q" class="btn btn-icon" title="Listen Aloud">🔊</button>
+        </div>
+
+        <div id="question-stem" class="question-stem">
+          Click "Draw Question" to start your Socratic Science Bowl training session.
+        </div>
+
+        <div id="multiple-choice-grid" class="choice-grid" style="display: none;"></div>
+      </section>
+
+      <!-- Socratic Dialogue Area -->
+      <section class="dialogue-pane">
+        <div class="dialogue-history" id="dialogue-history">
+          <div class="chat-bubble assistant">
+            <strong>Socratic Tutor:</strong> Welcome! I'll guide you through this topic. When you draw a question, try answering it or tell me your line of reasoning. If you get stuck, I'll provide first-principles clues.
+          </div>
+        </div>
+
+        <div class="dialogue-input-bar">
+          <input type="text" id="chat-input" placeholder="Type your answer, prediction, or question..." />
+          <button id="btn-mic" class="btn btn-secondary" title="Voice Input">🎤</button>
+          <button id="btn-send" class="btn btn-primary">Send</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

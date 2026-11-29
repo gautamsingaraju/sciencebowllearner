@@ -1,0 +1,68 @@
+name: "sciencebowllearner"
+require_approvals: false
+
+workspaces:
+  root: "."
+  macos: "macOS"
+  windows: "windows"
+
+actions:
+  # Ingestion & Data Pipeline
+  ingest_corpus:
+    command: ["python3", "scripts/ingest_corpus.py"]
+    workspace: "root"
+    label: "Ingest Anki Corpus"
+    category: "Pipelines"
+    description: "Extract and index 12,018 DOE NSB questions from Anki package into JSON and SQLite"
+    read_only: false
+
+  # macOS Native App Actions
+  build_macos:
+    command: ["bash", "-c", "cd macOS && swift build -c release"]
+    workspace: "root"
+    label: "Build macOS Binary"
+    category: "Pipelines & Deploy"
+    description: "Compile release binary for Science Bowl Learner with Apple Silicon Metal support"
+    read_only: false
+
+  package_app:
+    command: ["bash", "scripts/package_mac_app.sh"]
+    workspace: "root"
+    label: "Package macOS App Bundle"
+    category: "Pipelines & Deploy"
+    description: "Build release binary and package into standalone ScienceBowlLearner.app bundle with Speech & Mic entitlements"
+    read_only: false
+
+  # Windows Native Desktop Actions
+  start_windows:
+    command: ["python3", "windows/run_windows.py"]
+    workspace: "root"
+    label: "Launch Windows Desktop Engine"
+    category: "Pipelines & Deploy"
+    description: "Start desktop engine with webview and background Kokoro/LLM management for Windows"
+    read_only: false
+
+  build_windows_exe:
+    command: ["python3", "-m", "py_compile", "windows/setup_exe.py"]
+    workspace: "root"
+    label: "Verify Windows .EXE Builder"
+    category: "Pipelines & Deploy"
+    description: "Verify compilation of the standalone Windows .exe packager script"
+    read_only: true
+
+  # Testing & Checks
+  check_swift:
+    command: ["bash", "-c", "cd macOS && swift test 2>/dev/null || swift build"]
+    workspace: "root"
+    label: "Check Swift Compilation"
+    category: "Checks"
+    description: "Verify Swift code compilation"
+    read_only: true
+
+  check_windows:
+    command: ["python3", "-m", "py_compile", "windows/run_windows.py"]
+    workspace: "root"
+    label: "Check Windows Python Scripts"
+    category: "Checks"
+    description: "Verify Python syntax for Windows desktop runner"
+    read_only: true
