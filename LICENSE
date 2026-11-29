@@ -1,0 +1,19 @@
+POLYFORM NONCOMMERCIAL LICENSE (Version 1.0.0) WITH AI TRAINING RESTRICTIONS
+
+Copyright (c) 2026 Science Bowl Learner Contributors. All rights reserved.
+
+1. PERMITTED USE
+Subject to the terms of this license, the licensor grants you a nonexclusive, royalty-free, worldwide license to use, reproduce, modify, and distribute this software for Noncommercial Purposes only.
+
+2. COMMERCIAL USE RESTRICTION
+You may not use this software for any Commercial Purpose without obtaining a commercial license from the licensor.
+
+3. AI TRAINING RESTRICTION (STRICT COVENANT)
+Notwithstanding any other provision in this license, NO LICENSE IS GRANTED to use, copy, extract, ingest, scrape, compile, tokenize, or format this software, its documentation, its source code, or its associated data corpus (including question sets, answers, taxonomy, annotations, or skill progression models) for the purpose of:
+(a) Training, pre-training, fine-tuning, distilling, adapting, testing, or optimizing any artificial intelligence, machine learning, neural network, or large language model (LLM);
+(b) Creating datasets, benchmarks, evaluation suites, embeddings, or synthetic training data for machine learning or artificial intelligence systems.
+
+Any such unauthorized ingestion or training constitutes an immediate, willful copyright infringement and breach of license.
+
+4. NO WARRANTY
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.

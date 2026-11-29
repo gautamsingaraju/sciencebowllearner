@@ -1,0 +1,78 @@
+name: Build and Release Multi-Platform Binaries
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+jobs:
+  build-macos:
+    name: Build macOS Universal 2 (Intel + Apple Silicon)
+    runs-on: macos-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Package Universal macOS App, DMG, and ZIP
+        run: |
+          chmod +x scripts/package_mac_app.sh
+          ./scripts/package_mac_app.sh
+
+      - name: Upload macOS Universal DMG
+        uses: actions/upload-artifact@v4
+        with:
+          name: ScienceBowlLearner-macOS-Universal-DMG
+          path: macOS/build/ScienceBowlLearner-macOS-Universal.dmg
+
+      - name: Upload macOS Universal ZIP
+        uses: actions/upload-artifact@v4
+        with:
+          name: ScienceBowlLearner-macOS-Universal-ZIP
+          path: macOS/build/ScienceBowlLearner-macOS-Universal.zip
+
+  build-windows:
+    name: Build Windows x64 Executable
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies and build standalone Windows package
+        shell: cmd
+        run: |
+          call windows\build_exe.bat
+
+      - name: Upload Windows Standalone Package
+        uses: actions/upload-artifact@v4
+        with:
+          name: ScienceBowlLearner-Windows-x64
+          path: dist\ScienceBowlLearner-Windows-x64.zip
+
+  release:
+    name: Create GitHub Release
+    needs: [build-macos, build-windows]
+    if: startsWith(github.ref, 'refs/tags/')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download all build artifacts
+        uses: actions/download-artifact@v4
+
+      - name: Create Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            ScienceBowlLearner-macOS-Universal-DMG/ScienceBowlLearner-macOS-Universal.dmg
+            ScienceBowlLearner-macOS-Universal-ZIP/ScienceBowlLearner-macOS-Universal.zip
+            ScienceBowlLearner-Windows-x64/ScienceBowlLearner-Windows-x64.zip
+          draft: false
+          prerelease: false
+          generate_release_notes: true

@@ -1,0 +1,19 @@
+{
+  "mcpServers": {
+    "sarathi": {
+      "command": "sarathi",
+      "args": [
+        "--stdio"
+      ]
+    },
+    "gsd": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "-p",
+        "@opengsd/gsd-core",
+        "gsd-mcp-server"
+      ]
+    }
+  }
+}
